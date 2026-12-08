@@ -143,43 +143,6 @@ To ne preuzima MNIST i ne pokreće trening. Putanje `data/` i `outputs/` su
 podrazumevano relativne direktorijumu projekta, bez obzira odakle pokreneš skriptu.
 Novo pokretanje u istom izlaznom direktorijumu zamenjuje prethodne rezultate.
 
-## Korisni eksperimenti
-
-Brza provera pre punog treninga:
-
-```bash
-python main.py --rounds 2 --train-size 1000 --test-size 500 --output-dir outputs/smoke
-```
-
-Tri klijenta sa različitim brojem primera, uz istu nasumičnu IID podelu:
-
-```bash
-python main.py --clients 3 --client-sizes 1000 3000 6000 --output-dir outputs/unequal
-```
-
-Njihovi doprinosi agregaciji su 10%, 30% i 60%. Broj vrednosti mora odgovarati
-broju klijenata, a zbir vrednosti veličini train skupa.
-
-Dve lokalne epohe i 20 globalnih rundi:
-
-```bash
-python main.py --rounds 20 --local-epochs 2 --output-dir outputs/epochs2
-```
-
-Baseline tada radi 40 centralizovanih epoha, kako bi oba pristupa obradila
-isti ukupan broj primera. Promena `local_epochs` zato menja i budžet rada.
-
-Ceo MNIST train skup:
-
-```bash
-python main.py --train-size 60000 --output-dir outputs/full
-```
-
-Obnavljanje grafikona drugog eksperimenta:
-
-```bash
-python main.py --plot-only --output-dir outputs/unequal
-```
 
 ## Ponovljivost i tumačenje
 
@@ -195,17 +158,6 @@ ne ulazi u optimizator, agregaciju, izbor najboljeg checkpointa ili early stoppi
 U ovom početnom projektu hiperparametri su unapred zadati. Za njihovo podešavanje
 u daljem radu uvedi zaseban validation skup.
 
-## Provera da je projekat savladan
-
-- [ ] Mogu da pokrenem testove i trening.
-- [ ] Znam šta model prima, a šta vraća.
-- [ ] Razlikujem batch, epohu i globalnu rundu.
-- [ ] Mogu ručno da izračunam ponderisani prosek dva klijenta.
-- [ ] Znam zašto `state_dict()` sam nije nezavisna kopija.
-- [ ] Mogu da objasnim zašto svih pet klijenata u rundi kreće od istih težina.
-- [ ] Znam gde su trening podaci, a gde se koristi test skup.
-- [ ] Mogu da obnovim grafikon iz CSV-a bez treninga.
-- [ ] Mogu bez gledanja u kod da ispričam jednu federativnu rundu.
 
 ## Primarni izvori
 
