@@ -1,0 +1,7 @@
+# Exact versions used for the delivered experiment. Python 3.12.16, CPU.
+# Install torch/torchvision from the CPU index first if desired.
+torch==2.15.0
+torchvision==0.29.2
+numpy==2.3.5
+matplotlib==3.10.8
+pytest==9.2.0
