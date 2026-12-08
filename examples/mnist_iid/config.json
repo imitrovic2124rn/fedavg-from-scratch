@@ -1,0 +1,30 @@
+{
+  "rounds": 15,
+  "clients": 5,
+  "local_epochs": 1,
+  "batch_size": 64,
+  "lr": 0.05,
+  "train_size": 10000,
+  "test_size": 10000,
+  "client_sizes": null,
+  "seed": 42,
+  "threads": 2,
+  "data_dir": "data",
+  "output_dir": "outputs",
+  "plot_only": false,
+  "dataset": "MNIST",
+  "device": "cpu",
+  "partition_sizes": [
+    2000,
+    2000,
+    2000,
+    2000,
+    2000
+  ],
+  "python_version": "3.12.16",
+  "torch_version": "2.15.0+cpu",
+  "numpy_version": "2.3.5",
+  "matplotlib_version": "3.10.8",
+  "train_examples_per_method": 150000,
+  "model": "MLP(784, 64, 10), ReLU, no BatchNorm"
+}
